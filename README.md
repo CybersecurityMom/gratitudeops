@@ -1,84 +1,43 @@
 # GratitudeOps
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/CybersecurityMom/gratitudeops/main/docs/screenshots/GratitudeOps-GitHub-Banner.png" alt="GratitudeOps banner" width="1280">
-</p>
+![GratitudeOps banner](docs/screenshots/GratitudeOps-GitHub-Banner.png)
 
-A project by AQ’s Corner, LLC  
-Project Steward: Aqueelah Emanuel  
-Design Principle: Community is infrastructure.
+**Remember who showed up for you, and make it easier to show up for someone else.**
 
-GratitudeOps is a simple, local-first database tool for tracking support, gratitude, and reciprocity. It is designed to help you intentionally remember the people who showed up for you and how they helped, while keeping that data private on your own computer.
+*Community is infrastructure.* A project by Aqueelah Emanuel, founder of **AQ’S CORNER LLC**.
 
-This project was built in honor of the people who supported me and my business during moments of uncertainty, especially post layoff, through time, financial support, introductions, shared reputation, and quiet advocacy. GratitudeOps exists to remember that support with intention and to create space to return opportunity when capacity allows.
+## Why I built it
 
-You can use this as a private database for yourself, or you can publish your own fork as a public template. Use it your way.
+After I lost my job, people showed up for me and my business in different ways. Some made introductions or shared their time. Others put their reputation on the line for me or spoke up when I wasn’t in the room. I built GratitudeOps to remember what people did and think about how I might return that support when I’m able.
 
----
+## See how it works
 
-## What this project is (and is not)
+Imagine a former colleague introduces you to a prospective client. In GratitudeOps, you can add that person by name or alias, then log the introduction as a support event. Later, you can look back at what they did and decide for yourself whether there’s someone you could introduce them to.
 
-GratitudeOps is:
-- A local command-line application
-- A personal or private database you control
-- A public template you can fork and adapt
+![Terminal menu with options to add and view people and support events](docs/screenshots/sample_menu.png)
 
-GratitudeOps is not:
-- A hosted service
-- A cloud app
-- A shared database
-- A social platform
+GratitudeOps records people and support events. It doesn’t send messages, sync contacts, or track follow-ups for you.
 
-Your data stays on your machine unless you choose otherwise.
+## Run it locally
 
----
+You’ll need Python 3 and a terminal. No additional Python packages are required. Download this repository or clone it, then run:
 
-## Tech stack
-
-- Python 3
-- SQLite (local database file)
-- Visual Studio Code
-- Terminal / command line interface
-
-There are no external dependencies and no internet connection required.
-
----
-
-## Screenshots
-
-### Menu
-
-![GratitudeOps menu](docs/screenshots/01-menu1.png)
-
-![GratitudeOps menu](docs/screenshots/sample_menu.png)
-
-The public repository contains no personal data. Screenshots are for demonstration only.
-
-## Quick start
-
-1. Open a terminal in this folder
-2. Run this
-
+```bash
+git clone https://github.com/CybersecurityMom/gratitudeops.git
+cd gratitudeops
 python3 gratitudeops.py
+```
 
-3. Pick menu options and add people and support events
+Choose **Add a person**, then **Add a support event**. To try it without opening your usual database, you can use a separate file (macOS or Linux):
 
-## Your data stays local
+```bash
+GRATITUDEOPS_DB=gratitudeops_demo.db python3 gratitudeops.py
+```
 
-This app creates a local database file on your computer.
+Try it with fictional entries first.
 
-Default database file name: gratitudeops_local.db
+## Your data stays on your computer
 
-Do not upload database files to GitHub. The repo includes a .gitignore to help prevent accidental commits.
+The app runs offline and saves entries in a local SQLite file called `gratitudeops_local.db` by default. It does not encrypt the file by default. Use aliases when you can, skip contact details you don’t need, and don’t upload or share the database file. The repository’s `.gitignore` helps keep `.db` files out of commits, but it isn’t a substitute for checking what you share.
 
-## Optional: choose a custom database file name
-
-You can set a custom database file name like this
-
-GRATITUDEOPS_DB=my_private_gratitude.db python3 gratitudeops.py
-
-## Credit
-
-Created by Aqueelah Emanuel through AQ’s Corner, LLC.
-
-If you share or fork this project, keep the attribution.
+Read the [responsible-use notes](RESPONSIBLE_USE.md) before storing real information. You can fork the public code; keep the attribution and leave your personal database out of the fork.
